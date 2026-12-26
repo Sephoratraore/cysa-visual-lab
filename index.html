@@ -1,5 +1,25 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c1425"><meta name="description" content="Visual CS0-004 learning hub with interactive analyst scenarios and practice."><title>CySA+ Visual Lab</title><link rel="stylesheet" href="styles.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c1425"><meta name="description" content="Visual CS0-004 learning hub with interactive analyst scenarios and practice."><title>CySA+ Visual Lab</title><link rel="stylesheet" href="styles.css"><style>
+#dictionary-open{color:#5eead4;border:1px solid #345d65;background:#15303d}
+#dictionary-panel{position:fixed;inset:0 0 0 auto;margin:0;height:100%;height:100dvh;max-height:100%;width:min(100vw,500px);max-width:100%;padding:20px;overflow:auto;background:#101d30;color:#eef3fa;border:0;border-left:1px solid #34566b;box-shadow:-16px 0 60px #0007}
+#dictionary-panel::backdrop{background:#050c18a0}
+.dictionary-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dictionary-head h2{margin:6px 0 0;font-size:25px}
+#dictionary-close{font-size:20px;line-height:1;padding:10px;flex-shrink:0}
+.dictionary-filters{position:sticky;top:-20px;padding:12px 0 10px;background:#101d30;z-index:1}
+.dictionary-filters label{display:block;font-weight:700;margin-bottom:5px}
+#dictionary-search{font:inherit;color:#eef3fa;background:#0b1322;border:1px solid #49647c;border-radius:10px;padding:12px;width:100%;font-size:16px}
+.dictionary-controls{display:flex;gap:8px;margin:8px 0}
+.dictionary-controls select{flex:1;min-width:0}
+.dictionary-entry{border:1px solid #2a3c54;border-radius:12px;padding:14px;margin:9px 0;background:#17273c}
+.dictionary-entry h3{margin:5px 0;font-size:18px;color:#eef3fa}
+.dictionary-tag{font-size:11px;letter-spacing:.7px;text-transform:uppercase;font-weight:800;color:#5eead4}
+.dictionary-entry p{color:#dce7f6;font-size:15px}
+.dictionary-entry .dictionary-example{color:#aabbd1;border-top:1px solid #344a63;padding-top:8px;margin-bottom:0}
+.dictionary-sources{font-size:13px;padding:8px 0}
+@media(max-width:760px){#dictionary-panel{padding:16px}.dictionary-filters{top:-16px}.dictionary-head h2{font-size:22px}}
+</style></head><body>
 <header><div class="brand"><span class="logo">◈</span><div><strong>CySA+ Visual Lab</strong><small>Learn. Investigate. Explain.</small></div></div><span class="version">CS0-004 · V4</span></header>
-<div class="layout"><aside><nav id="nav" aria-label="Main navigation"><button data-page="home" class="active">⌂ &nbsp; Dashboard</button><button data-page="learn">▤ &nbsp; Visual lessons</button><button data-page="lab">◈ &nbsp; SOC simulation</button><button data-page="quiz">◎ &nbsp; Practice quiz</button><button data-page="review">↻ &nbsp; Review mistakes</button><button data-page="resources">▣ &nbsp; Resource library</button></nav><div class="side-card"><span class="eyebrow">YOUR STUDY RHYTHM</span><b>Tue · Thu · Sat</b><p>30 minutes. One concept, one case, one quiz.</p></div></aside>
+<div class="layout"><aside><nav id="nav" aria-label="Main navigation"><button data-page="home" class="active">⌂ &nbsp; Dashboard</button><button id="dictionary-open" aria-haspopup="dialog">📖 &nbsp; Dictionary</button><button data-page="learn">▤ &nbsp; Visual lessons</button><button data-page="lab">◈ &nbsp; SOC simulation</button><button data-page="quiz">◎ &nbsp; Practice quiz</button><button data-page="review">↻ &nbsp; Review mistakes</button><button data-page="resources">▣ &nbsp; Resource library</button></nav><div class="side-card"><span class="eyebrow">YOUR STUDY RHYTHM</span><b>Tue · Thu · Sat</b><p>30 minutes. One concept, one case, one quiz.</p></div></aside>
 <main id="main" tabindex="-1"></main></div><footer>Independent study aid · Original practice questions, not actual exam items · Progress is saved in this browser.</footer>
-<script src="data.js?v=20261225-computers"></script><script src="app.js?v=20261225-computers"></script></body></html>
+<dialog id="dictionary-panel" aria-labelledby="dictionary-title"><div class="dictionary-head"><div><span class="eyebrow">QUICK REFERENCE · A–Z</span><h2 id="dictionary-title">Cybersecurity dictionary</h2><p>Look up a word without losing your place.</p></div><button id="dictionary-close" aria-label="Close dictionary">✕</button></div><div class="dictionary-filters"><label for="dictionary-search">Search terms</label><input type="search" id="dictionary-search" placeholder="e.g. SIEM, DC01, DNS, log collector" autocomplete="off"><div class="dictionary-controls"><select id="dictionary-category" aria-label="Filter by topic"><option value="">All topics</option></select><button id="dictionary-clear">Clear</button></div><div id="dictionary-count" role="status" class="muted"></div></div><div id="dictionary-results"></div><div class="dictionary-sources"><p>Original plain-English examples. For more detail: <a href="https://csrc.nist.gov/glossary" target="_blank" rel="noopener noreferrer">NIST glossary</a> · <a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-glossary" target="_blank" rel="noopener noreferrer">Microsoft glossary</a>.</p></div></dialog>
+<script src="data.js?v=20261225-computers"></script><script src="app.js?v=20261225-computers"></script><script src="dictionary.js?v=20261225-dictionary"></script></body></html>
