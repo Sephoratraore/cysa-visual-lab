@@ -51,5 +51,5 @@ if(!host?.contains(e.target)||!work||work.result||active<0)return;let c=cases[ac
 if(e.target.hasAttribute("data-pbq-check")){let i=Number(e.target.dataset.pbqCheck);if(e.target.checked)work.chosen.push(i);else work.chosen=work.chosen.filter(x=>x!==i);e.target.closest("tr")?.classList.toggle("pbq-selected",e.target.checked);updateControl(c);}
 if(e.target.hasAttribute("data-pbq-match")){work.matched[Number(e.target.dataset.pbqMatch)]=Number(e.target.value);updateControl(c);}
 });
-return {render,open(id,el){host=el;const i=cases.findIndex(c=>c.id===id);if(i<0){active=-1;work=null;home();return;}active=i;work=newWork(cases[active]);task();}};
+return {render,catalog:()=>cases.map(c=>({id:c.id,title:c.title,objective:c.objective,description:c.brief})),open(id,el){host=el;const i=cases.findIndex(c=>c.id===id);if(i<0){active=-1;work=null;home();return;}active=i;work=newWork(cases[active]);task();}};
 })();
