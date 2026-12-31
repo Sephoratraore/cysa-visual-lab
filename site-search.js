@@ -10,6 +10,7 @@ const add=(type,title,description,keywords,destination,rank=0)=>{index.push({typ
 [
 ["home","Dashboard","Your learning progress and exam roadmap","home progress"],
 ["study","Study coach","Seven-step method for each exam objective","retest study plan study checklist 10 questions"],
+["topics","Topic-by-topic library","Individual explanations, analyst checks and quizzes for all exam objectives","every small bullet point individual topics subtopics detailed"],
 ["learn","Visual lessons","Full CS0-004 objective curriculum","learn exam lessons objectives"],
 ["visual","Video lessons","Animated investigations and original study video links","animation videos visual concepts"],
 ["mini","Beginner lessons","Plain-language visual mini-lessons and practical guides","beginner how to basics"],
@@ -29,6 +30,7 @@ for(const l of lessons){
  add("Quiz",l.id+" · "+l.title+" practice",l.qs.length+" original questions for this objective. Start a practice set.",terms+" "+domain(l).name+" questions quiz",{kind:"quiz",id:l.id},1);
  for(const [i,g] of (examCoverage[l.id]||[]).entries())add("Checklist",g[0],g[1],l.id+" "+l.title+" "+g[2]+" "+g[3],{kind:"topic",id:l.id,i},4);
 }
+for(const t of individualTopics)add("Topic",t.title,"Objective "+t.obj+" · "+t.group+" · "+t.meaning,t.scenario+" "+t.action+" "+t.obj,{kind:"individual",id:t.id},13);
 for(const t of mTopics)add("Concept",t.title,"Objective "+t.obj+" · "+clean(t.why),t.obj+" "+t.keywords+" "+t.action,{kind:"concept",id:t.id},12);
 for(const m of starterLessons){const guide=practicalGuides[m.id];const words=[m.objective,m.title,m.analogy,JSON.stringify(m.flow),guide?JSON.stringify(guide.steps):""].join(" ");add("Lesson",m.title,"Beginner · Objective "+m.objective+" · "+m.analogy,words,{kind:"mini",id:m.id},8)}
 for(const c of PBQ.catalog())add("PBQ",c.title,c.id+" · "+c.objective,c.description+" performance based question",{kind:"pbq",id:c.id},6);
@@ -52,6 +54,7 @@ for(const [i,r] of visible.entries()){const b=document.createElement("button");b
 function jump(id){const target=document.getElementById(id);if(target){if(target.tagName==="DETAILS")target.open=true;target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:"start",behavior:"auto"});}else main.focus({preventScroll:true});}
 function openResult(r){if(!r)return;const d=r.destination;close({reset:true});switch(d.kind){
 case "page":setpage(d.id);break;
+case "individual":topicOpen(d.id);break;
 case "concept":mSelected=d.id;setpage("masterydetail");break;
 case "lesson":selected=d.id;setpage("lesson");break;
 case "mini":miniSelected=d.id;setpage("minidetail");break;
