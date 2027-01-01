@@ -20,9 +20,120 @@
 </style><style>
 .pbq-card h3{margin:6px 0}.pbq-grade{color:#5eead4;font-weight:700}.pbq-work{margin-top:16px}.pbq-work h2{font-size:20px}.pbq-table{border:1px solid #304057;border-radius:10px}.pbq-table th,.pbq-table td{padding:12px 10px;vertical-align:top}.pbq-table input[type=checkbox]{width:22px;height:22px;accent-color:#5eead4;cursor:pointer}.pbq-selected{background:#1a3945}.pbq-right{background:#164139!important;border-color:#50d1b8!important}.pbq-wrong{background:#4a2432!important;border-color:#e88c9d!important}.pbq-matches{display:grid;gap:10px;margin:12px 0}.pbq-match{display:grid;gap:8px;background:#17273c;border:1px solid #2a3c54;border-radius:10px;padding:12px}.pbq-match select{width:100%;white-space:normal;min-height:44px}.pbq-match p{font-size:14px}.pbq-order{list-style:none;padding:0;display:grid;gap:10px;margin:12px 0}.pbq-order li{display:grid;grid-template-columns:35px 1fr auto;align-items:center;gap:10px;border:1px solid #304057;border-radius:10px;padding:10px;background:#17273c}.pbq-number{width:32px;height:32px;display:grid;place-items:center;background:#203d52;border-radius:8px;color:#5eead4;font-weight:700}.pbq-move{display:flex;gap:6px}.pbq-move button{font-size:20px;text-align:center;padding:6px 12px;min-height:42px}.pbq-key{padding-left:24px}.pbq-key li{margin:12px 0}.pbq-key p{font-size:14px}.pbq-work .feedback{scroll-margin-top:75px}
 @media(max-width:760px){.pbq-work{padding:13px}.pbq-table th,.pbq-table td{padding:8px 6px;font-size:13px;min-width:55px}.pbq-order li{grid-template-columns:30px 1fr auto;gap:6px;padding:7px}.pbq-order li>div{font-size:14px}.pbq-move{flex-direction:column;gap:4px}.pbq-move button{padding:4px 10px}.pbq-match select{font-size:16px}}
-</style><style>.elimination-tools{margin:14px 0;border:1px dashed #34566b;border-radius:12px;padding:12px}.elimination-tools p{font-size:14px}.elimination-tools .actions{gap:7px}.elimination-tools button{font-size:14px;padding:9px 12px}.elimination-tools button[aria-pressed=true]{background:#3e2834;border-color:#e0a0ad;color:#fbd7df}.qoptions button.crossed span{text-decoration:line-through}.qoptions button.crossed{opacity:.48}.elimination-tools button.crossed{text-decoration:none}</style><link rel="stylesheet" href="monochrome.css?v=20261231-1"></head><body>
+</style><style>.elimination-tools{margin:14px 0;border:1px dashed #34566b;border-radius:12px;padding:12px}.elimination-tools p{font-size:14px}.elimination-tools .actions{gap:7px}.elimination-tools button{font-size:14px;padding:9px 12px}.elimination-tools button[aria-pressed=true]{background:#3e2834;border-color:#e0a0ad;color:#fbd7df}.qoptions button.crossed span{text-decoration:line-through}.qoptions button.crossed{opacity:.48}.elimination-tools button.crossed{text-decoration:none}</style><link rel="stylesheet" href="monochrome.css?v=20261231-1"><style id="product-refresh">
+/* 2027 product refresh — preserves the existing learning UI, data and monochrome palette. */
+:root{--shell-line:#e4e4e7;--shell-soft:#f8f8f9;--shell-text:#151515}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:14px clamp(16px,3vw,42px);gap:20px;box-shadow:0 2px 12px #0000000d}
+header .brand{min-width:max-content}.brand strong{font-size:18px;letter-spacing:-.55px}.brand small{font-size:12px}.logo{width:40px;height:40px;font-size:25px;border-radius:11px}
+header .version{font-size:11px;font-weight:700;letter-spacing:.06em}
+#site-search{max-width:550px}.site-search-field{border-radius:8px}.site-search-field>span{font-size:23px}
+.layout{max-width:1520px;grid-template-columns:248px minmax(0,1fr);min-height:calc(100dvh - 118px)}
+aside{padding:24px 14px;align-self:start;position:sticky;top:70px;max-height:calc(100dvh - 70px);overflow-y:auto;border-right:1px solid var(--shell-line)}
+#nav{display:grid;gap:18px;min-width:0}.nav-group{display:grid;gap:3px}.nav-group h2{font-size:10px;color:#666;letter-spacing:.13em;font-weight:750;margin:0 9px 5px;line-height:1.5}
+.nav-group button{display:flex;align-items:center;gap:11px;padding:10px 9px;font-size:14px;line-height:1.4;min-height:42px;text-align:left}
+.nav-group .nav-icon{display:inline-grid;place-items:center;width:27px;flex:none;font-size:15px;font-weight:700;letter-spacing:-1px}
+#dictionary-open{background:transparent;border-color:transparent;color:#3d3d3d}
+.nav-group #dictionary-open:hover{background:#f4f4f4;border-color:#111;color:#111}
+.side-card{margin-top:24px;background:var(--shell-soft);border-color:var(--shell-line)}.side-card p{line-height:1.45}
+main{max-width:1250px;padding:34px clamp(24px,4vw,56px) 55px;min-height:75vh}
+main>h1{font-size:clamp(30px,3.7vw,42px);letter-spacing:-.05em}main>h2{margin-top:32px}
+.card,.concept,.stat{border-color:var(--shell-line);border-radius:12px;box-shadow:0 2px 5px #00000005}.card{padding:20px}
+main button{min-height:44px;border-radius:8px}.card button{margin-top:8px}.actions button{margin-top:0}.lesson-link{margin-top:0!important}
+.qoptions button{min-height:52px}.card h3{letter-spacing:-.02em}.card p{line-height:1.55}
+.nav-mobile{display:none}.nav-mobile-shortcuts{display:none}
+.skip-main{position:fixed;top:10px;left:12px;z-index:100;transform:translateY(-150%);background:#fff;color:#111;padding:10px 15px;border-radius:6px;border:1px solid #111}.skip-main:focus{transform:none}
+.dash-hero{background:#111;color:#fff;border:0;border-radius:17px;padding:clamp(22px,4vw,40px);position:relative;overflow:hidden}
+.dash-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 165px;gap:28px;align-items:center}
+.dash-hero h1{color:#fff;font-size:clamp(31px,4.5vw,51px);line-height:1.06;letter-spacing:-.05em;margin:12px 0}
+.dash-hero .eyebrow{color:#d0d0d0}.dash-hero p{color:#e0e0e0;max-width:600px;line-height:1.6}
+.dash-hero .actions{gap:10px;margin-top:22px}
+.dash-hero button.dash-primary{color:#111;background:#fff;border-color:#fff;font-weight:800}
+.dash-hero button.dash-primary:hover{background:#ececec}
+.dash-hero button.dash-secondary{background:#292929;color:#fff;border-color:#777}
+.dash-hero button.dash-secondary:hover{background:#444}
+.dash-hero .ring{background:conic-gradient(#fff var(--pct),#454545 0);padding:10px;max-width:150px}
+.dash-hero .ring-inner{background:#111}.dash-hero .ring-inner strong{color:#fff}.dash-hero .ring-inner span{color:#ccc}
+.dash-stat{min-height:104px;padding:19px}.dash-stat b{font-size:clamp(25px,3vw,32px);letter-spacing:-.05em}.dash-stat span{display:block;margin-top:8px;font-weight:600}
+.dash-section{margin-top:32px}.dash-section h2{margin:0 0 4px;font-size:25px;letter-spacing:-.04em}.dash-section>p{margin:0 0 16px}
+.dash-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.path-card{display:flex;flex-direction:column;align-items:flex-start;gap:5px;background:#fff;border:1px solid var(--shell-line);border-radius:12px;padding:19px;box-shadow:0 2px 5px #00000005}
+.path-card .path-number{display:inline-grid;place-items:center;background:#f0f0f0;border-radius:8px;width:32px;height:32px;font-size:12px;font-weight:800}
+.path-card h3{margin:7px 0 2px}.path-card p{margin:0 0 12px;font-size:14px;line-height:1.5;flex:1}
+.path-card button{width:100%;display:flex;justify-content:space-between;align-items:center;margin:0;font-weight:650}
+.dash-find{margin:22px 0 0;padding:15px 18px;border:1px solid var(--shell-line);border-radius:10px;display:flex;align-items:center;flex-wrap:wrap;gap:9px;background:#f8f8f9}
+.dash-find b{font-size:13px;margin-right:6px}.dash-find button{min-height:36px;padding:6px 11px;font-size:13px;background:#fff}
+@media(max-width:990px) and (min-width:761px){.layout{grid-template-columns:206px minmax(0,1fr)}main{padding:26px 22px}.dash-paths{grid-template-columns:1fr}.path-card button{width:auto;gap:10px}header{gap:12px}.brand small{display:none}}
+@media(max-width:760px){
+header{padding:12px 14px;gap:10px;position:relative}.brand strong{font-size:16px}.brand small{font-size:11px}.logo{width:35px;height:35px;font-size:21px}header .version{font-size:10px}
+.layout{display:block}aside{position:sticky;top:0;z-index:4;background:#fff;max-height:none;overflow:visible;padding:0 12px;border-right:0;border-bottom:1px solid var(--shell-line)}
+.nav-mobile{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:55px}.nav-mobile strong{font-size:13px;letter-spacing:-.02em}.nav-mobile button{font-size:13px;font-weight:700;padding:8px 12px;min-height:42px;display:flex;align-items:center;gap:8px}
+#nav{display:none;max-height:calc(100dvh - 68px);overflow:auto;padding:7px 0 18px;gap:14px;min-width:0}
+aside.nav-expanded #nav{display:grid}.nav-group{grid-template-columns:1fr 1fr;gap:5px}.nav-group h2{grid-column:1/-1;margin:9px 3px 3px}.nav-group button{border:1px solid var(--shell-line);background:#fff;white-space:normal;min-height:45px;font-size:13px;padding:8px 7px;gap:4px}.nav-group .nav-icon{width:23px;font-size:13px;flex:none}
+.nav-group button.active{background:#111;color:#fff;border-color:#111}.nav-group #dictionary-open{border-color:var(--shell-line)}
+.side-card{display:none}main{padding:20px 14px 36px;min-height:75vh}.card{padding:16px}.dash-hero{padding:22px 18px}.dash-hero-grid{grid-template-columns:1fr;gap:14px}.dash-hero h1{font-size:36px}.dash-hero .ring{display:none}.dash-hero .actions{display:grid;grid-template-columns:1fr;margin-top:17px}.dash-hero .actions button{width:100%;text-align:center}
+.dash-stat{padding:12px 9px;min-height:95px}.dash-stat b{font-size:24px}.dash-stat span{font-size:11px;line-height:1.3}.dash-section{margin-top:26px}.dash-paths{grid-template-columns:1fr;gap:10px}.path-card{padding:16px}.path-card button{width:100%}.dash-find{padding:12px}.dash-find b{width:100%}.dash-find button{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body><a class="skip-main" href="#main">Skip to content</a>
 <header><div class="brand"><span class="logo">◈</span><div><strong>CySA+ Visual Lab</strong><small>Learn. Investigate. Explain.</small></div></div><span class="version">CS0-004 · V4</span><div id="site-search" role="search" aria-label="Search the CySA+ Visual Lab"><label class="sr-only" for="site-search-input">Search everything</label><div class="site-search-field"><span aria-hidden="true">⌕</span><input id="site-search-input" type="search" autocomplete="off" placeholder="Search lessons, tools, logs, PBQs…" aria-controls="site-search-results" aria-expanded="false"><button type="button" id="site-search-clear" aria-label="Clear search" hidden>×</button></div><section id="site-search-results" aria-label="Search results" hidden><div class="site-search-top"><p id="site-search-count" role="status"></p><label class="sr-only" for="site-search-filter">Filter results</label><select id="site-search-filter"><option value="">All types</option><option value="Topic">Individual topics</option><option value="Concept">Concepts</option><option value="Lesson">Lessons</option><option value="Checklist">Exam topics</option><option value="Acronym">Acronym study</option><option value="Dictionary">Dictionary</option><option value="Quiz">Quizzes</option><option value="PBQ">PBQs</option><option value="Lab">Labs</option><option value="Video">Videos</option><option value="Resource">Resources</option><option value="Page">Pages</option></select></div><div id="site-search-list"></div><button id="site-search-more" type="button" hidden>Show more results</button></section></div></header>
-<div class="layout"><aside><nav id="nav" aria-label="Main navigation"><button data-page="home" class="active">⌂ &nbsp; Dashboard</button><button id="dictionary-open" aria-haspopup="dialog">📖 &nbsp; Dictionary</button><button data-page="study">🎯 &nbsp; Study coach</button><button data-page="topics">▤ &nbsp; Topic-by-topic</button><button data-page="learn">▤ &nbsp; Visual lessons</button><button data-page="visual">▶ &nbsp; Video Lessons</button><button data-page="mini">🧩 &nbsp; Beginner lessons</button><button data-page="coverage">☑ &nbsp; Exam checklist</button><button data-page="examref">A–Z &nbsp; Acronym study</button><button data-page="mastery">◎ &nbsp; Concept mastery</button><button data-page="lab">◈ &nbsp; SOC simulation</button><button data-page="quiz">◎ &nbsp; Practice quiz</button><button data-page="pbq">▧ &nbsp; PBQ practice</button><button data-page="review">↻ &nbsp; Review mistakes</button><button data-page="resources">▣ &nbsp; Resource library</button></nav><div class="side-card"><span class="eyebrow">YOUR STUDY RHYTHM</span><b>Tue · Thu · Sat</b><p>30 minutes. One concept, one case, one quiz.</p></div></aside>
+<div class="layout"><aside><div class="nav-mobile"><strong id="nav-current">Dashboard</strong><button type="button" id="nav-toggle" aria-controls="nav" aria-expanded="false"><span aria-hidden="true">☰</span><span class="menu-label">Menu</span></button></div><nav id="nav" aria-label="Main navigation"><section class="nav-group" aria-label="START"><h2>START</h2><button type="button" data-page="home" class="active" aria-current="page"><span class="nav-icon" aria-hidden="true">▦</span>Dashboard</button><button type="button" data-page="study"><span class="nav-icon" aria-hidden="true">◎</span>Study coach</button><button type="button" data-page="mini"><span class="nav-icon" aria-hidden="true">◇</span>Beginner lessons</button></section><section class="nav-group" aria-label="LEARN"><h2>LEARN</h2><button type="button" data-page="topics"><span class="nav-icon" aria-hidden="true">▤</span>Topic-by-topic</button><button type="button" data-page="learn"><span class="nav-icon" aria-hidden="true">▧</span>Visual lessons</button><button type="button" data-page="visual"><span class="nav-icon" aria-hidden="true">▷</span>Video lessons</button><button type="button" data-page="coverage"><span class="nav-icon" aria-hidden="true">✓</span>Exam checklist</button><button type="button" data-page="examref"><span class="nav-icon" aria-hidden="true">A–Z</span>Acronym study</button></section><section class="nav-group" aria-label="PRACTICE"><h2>PRACTICE</h2><button type="button" data-page="mastery"><span class="nav-icon" aria-hidden="true">◎</span>Concept mastery</button><button type="button" data-page="lab"><span class="nav-icon" aria-hidden="true">◈</span>SOC simulation</button><button type="button" data-page="quiz"><span class="nav-icon" aria-hidden="true">?</span>Practice quiz</button><button type="button" data-page="pbq"><span class="nav-icon" aria-hidden="true">▧</span>PBQ practice</button><button type="button" data-page="review"><span class="nav-icon" aria-hidden="true">↻</span>Review mistakes</button></section><section class="nav-group" aria-label="REFERENCE"><h2>REFERENCE</h2><button type="button" id="dictionary-open" aria-haspopup="dialog"><span class="nav-icon" aria-hidden="true">A–Z</span>Dictionary</button><button type="button" data-page="resources"><span class="nav-icon" aria-hidden="true">▣</span>Resource library</button></section></nav><div class="side-card"><span class="eyebrow">YOUR STUDY RHYTHM</span><b>Tue · Thu · Sat</b><p>30 minutes. One concept, one case, one quiz.</p></div></aside>
 <main id="main" tabindex="-1"></main></div><footer>Independent study aid · Original practice questions, not actual exam items · Progress is saved in this browser.</footer>
 <dialog id="dictionary-panel" aria-labelledby="dictionary-title"><div class="dictionary-head"><div><span class="eyebrow">QUICK REFERENCE · A–Z</span><h2 id="dictionary-title">Cybersecurity dictionary</h2><p>Look up a word without losing your place.</p></div><button id="dictionary-close" aria-label="Close dictionary">✕</button></div><div class="dictionary-filters"><label for="dictionary-search">Search terms</label><input type="search" id="dictionary-search" placeholder="e.g. SIEM, DC01, DNS, log collector" autocomplete="off"><div class="dictionary-controls"><select id="dictionary-category" aria-label="Filter by topic"><option value="">All topics</option></select><button id="dictionary-clear">Clear</button></div><div id="dictionary-count" role="status" class="muted"></div></div><div id="dictionary-results"></div><div class="dictionary-sources"><p>Original plain-English examples. For more detail: <a href="https://csrc.nist.gov/glossary" target="_blank" rel="noopener noreferrer">NIST glossary</a> · <a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-glossary" target="_blank" rel="noopener noreferrer">Microsoft glossary</a>.</p></div></dialog>
-<script src="data.js?v=20261231-coach"></script><script src="pbq.js?v=20261231-search"></script><script src="visual-concepts.js?v=20261231-search"></script><script src="individual-topics.js?v=20261231-deep"></script><script src="acronym-lessons.js?v=20261231-details"></script><script src="app.js?v=20261231-acronym"></script><script src="dictionary.js?v=20261231-search"></script><script src="site-search.js?v=20261231-acronym"></script></body></html>
+<script src="data.js?v=20261231-coach"></script><script src="pbq.js?v=20261231-search"></script><script src="visual-concepts.js?v=20261231-search"></script><script src="individual-topics.js?v=20261231-deep"></script><script src="acronym-lessons.js?v=20261231-details"></script><script src="app.js?v=20261231-acronym"></script><script src="dictionary.js?v=20261231-search"></script><script src="site-search.js?v=20261231-acronym"></script><script>
+/* Navigation and dashboard refresh; existing lesson, practice and storage functions remain unchanged. */
+(()=>{
+  const shell=document.querySelector('.layout>aside'),toggle=document.getElementById('nav-toggle'),current=document.getElementById('nav-current');
+  const links=Array.from(nav.querySelectorAll('button[data-page]'));
+  const parentPage={lesson:'learn',minidetail:'mini',masterydetail:'mastery',coverdetail:'coverage',topicdetail:'topics',topicquiz:'topics',test:'quiz'};
+  const syncNav=()=>{
+    const section=parentPage[page]||page;
+    for (const link of links) {
+      const selected=link.dataset.page===section;
+      link.classList.toggle('active',selected);
+      if(selected)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+    }
+    current.textContent=links.find(link=>link.dataset.page===section)?.lastChild?.textContent?.trim()||'Study dashboard';
+  };
+  const closeNav=()=>{
+    shell.classList.remove('nav-expanded');
+    toggle.setAttribute('aria-expanded','false');
+    toggle.querySelector('.menu-label').textContent='Menu';
+  };
+  toggle.addEventListener('click',()=>{
+    const open=shell.classList.toggle('nav-expanded');
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.querySelector('.menu-label').textContent=open?'Close':'Menu';
+  });
+  nav.addEventListener('click',e=>{if(e.target.closest('button'))closeNav()});
+  shell.addEventListener('keydown',e=>{if(e.key==='Escape'&&shell.classList.contains('nav-expanded')){closeNav();toggle.focus()}});
+  const openPage=setpage;
+  setpage=function(p){openPage(p);syncNav();closeNav()};
+  const renderOriginal=home;
+  home=function(){
+    renderOriginal();
+    const completed=state.done.length,total=lessons.length,percent=Math.round(completed/total*100);
+    const active=el(state.coach.objective)||lessons.find(l=>!state.done.includes(l.id))||lessons[0];
+    const checks=state.coach.checks[active.id]||[];
+    const nextStep=coachSteps.findIndex((_,i)=>!checks.includes(i));
+    const currentStep=nextStep<0?'Review your progress and complete any remaining assessments.':'Next: '+coachSteps[nextStep][0]+'.';
+    const hero=main.querySelector('.hero');
+    hero.outerHTML='<section class="dash-hero"><div class="dash-hero-grid"><div><span class="eyebrow">CYBERSECURITY ANALYST LEARNING LAB · CS0-004</span><h1>Think like<br>an analyst.</h1><p>Learn cybersecurity from visual models, investigate realistic cases, and explain your decisions with confidence. Built for curious beginners and growing analysts.</p><p><b>Current objective: '+esc(active.id+' · '+active.title)+'</b><br>'+esc(currentStep)+'</p><div class="actions"><button class="dash-primary" data-page="study">Continue study coach →</button><button class="dash-secondary" data-page="mini">Start with the basics</button></div></div><div class="ring" style="--pct:'+percent+'%" role="img" aria-label="'+percent+' percent of objectives completed"><div class="ring-inner"><strong>'+percent+'%</strong><span>lessons complete</span></div></div></div></section>';
+    main.querySelectorAll('.stats>.stat').forEach(x=>x.classList.add('dash-stat'));
+    const stats=main.querySelector('.stats');
+    stats.insertAdjacentHTML('afterend','<section class="dash-section" aria-label="Choose your learning path"><h2>Choose your next move</h2><p>One concept at a time. Learn it, apply it, then test yourself.</p><div class="dash-paths"><article class="path-card"><span class="path-number">01</span><h3>Learn visually</h3><p>Follow bite-sized diagrams, real examples and animated walkthroughs at your own pace.</p><button data-page="topics">Explore topics <span aria-hidden="true">→</span></button><button data-page="visual">Watch videos <span aria-hidden="true">→</span></button></article><article class="path-card"><span class="path-number">02</span><h3>Investigate evidence</h3><p>Step into a fictional SOC and decide what to check, how to interpret logs and where to escalate.</p><button data-page="lab">Open simulations <span aria-hidden="true">→</span></button><button data-page="pbq">Try a practical PBQ <span aria-hidden="true">→</span></button></article><article class="path-card"><span class="path-number">03</span><h3>Test and improve</h3><p>Use original questions to identify weak concepts and a mistake journal to improve your reasoning.</p><button data-page="quiz">Practice questions <span aria-hidden="true">→</span></button><button data-page="review">Review mistakes <span aria-hidden="true">→</span></button></article></div><div class="dash-find"><b>Quick search:</b><button data-search-term="SOAR">SOAR</button><button data-search-term="log retention">Log retention</button><button data-search-term="CVSS">CVSS</button><button data-search-term="LFI">LFI</button></div></section>');
+  };
+  main.addEventListener('click',e=>{
+    const button=e.target.closest('[data-search-term]');if(!button)return;e.stopPropagation();
+    const search=document.getElementById('site-search-input');
+    search.value=button.dataset.searchTerm;search.scrollIntoView({block:'nearest'});search.focus();search.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  document.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
+      e.preventDefault();const search=document.getElementById('site-search-input');search.scrollIntoView({block:'nearest'});search.focus();
+    }
+  });
+  if(page==='home')home();
+  syncNav();
+})();
+</script></body></html>
